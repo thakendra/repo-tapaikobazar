@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <!-- Primary SEO Tags -->
-<meta charset="UTF-8">
+   <meta charset="UTF-8">
 <meta name="description" content="Nepal's biggest EV supermarket. Buy KYC, Danfe, Dongfeng, Kinglong electric vans (11–16 seater) with 5-year EMI (easy finance) from NPR 4.5L down. electric scooter ,Ecooter, Luyuan scooter , Garow scooters. Honda, Yamaha, Bajaj, TVS bikes. Panipokhari, Kathmandu.">
 <meta name="keywords" content="electric van Nepal, EV van Nepal, KYC electric van, Danfe van, Kinglong van, Dongfeng van, electric scooter Nepal,emi electric scooter, easy finance,bina dhito vans , emi ev , scooters , Ecooter E3, Luyuan MNK3, buy EV Nepal, EMI van Nepal, tapaikobazar">
 <meta name="robots" content="index, follow"> 
@@ -33,6 +33,11 @@
 }
 
 * { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
 
 html { scroll-behavior: smooth; }
 
@@ -721,11 +726,42 @@ footer {
   .hero-badge { display: none; }
 }
 @media (max-width: 600px) {
-  .nav-inner { gap: 10px; }
+  .nav-inner { 
+    gap: 8px; 
+    flex-wrap: wrap;
+    padding: 10px 4%;
+  }
+  .logo img { height: 60px !important; }
+  .search-wrap { 
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+    flex: none;
+  }
   .search-wrap select { display: none; }
+  .search-wrap input { font-size: 13px; }
+  .search-wrap button { 
+    padding: 10px 16px;
+    min-width: 44px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-links { display: none; }
   .footer-grid { grid-template-columns: 1fr; }
   .exchange-section { flex-direction: column; }
   section { padding: 50px 4%; }
+}
+
+@media (max-width: 900px) {
+  .topbar { display: none; }
+  .nav-links { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .hero-badge { display: none; }
+  .logo img { height: 70px !important; }
+  .search-wrap { max-width: 340px; }
+  .search-wrap select { display: none; }
 }
 
 /* ===== SLIDE OFFER CARD ===== */
@@ -761,6 +797,9 @@ footer {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.5px;
+  width: 100%;
+  overflow: hidden;
+  word-break: break-word;
 }
 .emi-strip span { opacity: 0.85; margin: 0 12px; }
 </style>
@@ -781,7 +820,7 @@ footer {
 
 <!-- EMI STRIP -->
 <div class="emi-strip">
-  🔥 Limited Offer: EV Van at only <strong>NPR 4.5L downpayment</strong> — 5 Year EMI @ 5%–9% interest! <span>|</span> No Collateral Required! <span>|</span> Book with just NPR 50,000
+  🔥 Limited Offer: EV Van at only <strong>NPR 4.5L downpayment</strong> — 5 Year EMI @ 5%–9% interest! <span>|</span> No Collateral Required! <span>|</span> 
 </div>
 
 <!-- NAV -->
