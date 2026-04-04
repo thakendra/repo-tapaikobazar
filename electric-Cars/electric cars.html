@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Buy Electric Cars in Nepal at TapaikoBazar – Xpeng G6, GAC Aion V, GAC Aion Y, Ridaara, Dayun Henry Volts, Naami Box E3, Deepal, Seres. Easy EMI, best prices in Kathmandu.">
-  <meta name="keywords" content="electric cars Nepal, Xpeng G6 Nepal, GAC Aion Nepal, Ridaara Nepal, Henry Volts Nepal, Naami Box E3, Deepal Nepal, Seres Nepal, EV car Nepal, buy electric car Kathmandu">
+  <meta name="description" content="Buy Electric Cars in Nepal at TapaikoBazar – Xpeng G6 (NPR 84.99L), GAC Aion V, GAC Aion Y, Ridaara, Dayun Henry Volts, Naami Box E3, Deepal, Seres. Easy EMI, best prices in Kathmandu.">
+  <meta name="keywords" content="electric cars Nepal, Xpeng G6 Nepal price, GAC Aion Nepal, Ridaara Nepal, Henry Volts Nepal, Naami Box E3, Deepal Nepal, Seres Nepal, EV car Nepal, buy electric car Kathmandu, tapaikobazar">
   <title>Electric Cars – TapaikoBazar | Nepal's #1 EV Marketplace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -23,60 +23,94 @@
       --green: #22c55e;
     }
     * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { max-width:100%; overflow-x:hidden; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: var(--gray); }
     ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
 
+    /* ===== TOPBAR ===== */
     .topbar { background: var(--blue); color: rgba(255,255,255,0.85); font-size: 13px; padding: 8px 5%; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .topbar a { color: var(--gold); text-decoration: none; }
     .topbar-left { display: flex; gap: 20px; align-items: center; }
     .topbar-left span { display: flex; align-items: center; gap: 6px; }
-    .emi-strip { background: var(--red); color: white; text-align: center; font-size: 13px; padding: 9px 5%; font-weight: 500; }
-    .emi-strip span { margin: 0 12px; opacity: 0.6; }
+
+    /* ===== EMI STRIP ===== */
+    .emi-strip { background: linear-gradient(90deg, var(--red), #ff4d63); color: white; text-align: center; padding: 10px 4%; font-size: 13px; font-weight: 600; letter-spacing: 0.3px; width: 100%; overflow: hidden; word-break: break-word; line-height: 1.4; }
+    .emi-strip span { opacity: 0.7; margin: 0 8px; }
+    @media(max-width:600px) { .emi-strip { font-size: 12px; } .emi-hide { display:none; } }
+
+    /* ===== NAVBAR — same as index ===== */
     nav { background: var(--white); box-shadow: 0 2px 20px rgba(0,56,101,0.1); position: sticky; top: 0; z-index: 999; }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 10px 5%; gap: 20px; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 5%; gap: 20px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
     .nav-links { display: flex; gap: 6px; align-items: center; }
     .nav-links a { text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; padding: 7px 14px; border-radius: 8px; transition: 0.2s; white-space: nowrap; }
-    .nav-links a:hover, .nav-links a.active { background: var(--gray); color: var(--red); }
+    .nav-links a:hover { background: var(--gray); color: var(--red); }
+    .nav-links a.active { color: var(--red); background: var(--gray); }
     .nav-links .nav-cta { background: var(--red); color: white !important; border-radius: 50px; padding: 8px 18px; }
     .nav-links .nav-cta:hover { background: #a80e1f !important; }
-    .hamburger { display: none; background: none; border: none; font-size: 22px; color: var(--blue); cursor: pointer; }
-    @media(max-width:768px) { .topbar{display:none;} .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:white;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,0.1);} .nav-links.open{display:flex;} .hamburger{display:block;} }
 
-    /* PAGE HERO */
+    /* ===== HAMBURGER ===== */
+    .hamburger { display: none; background: none; border: none; font-size: 24px; color: var(--blue); cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: background 0.2s; flex-shrink: 0; }
+    .hamburger:hover { background: var(--gray); }
+
+    /* ===== MOBILE DRAWER ===== */
+    .mob-nav-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 1998; }
+    .mob-nav-overlay.open { display: block; }
+    .mob-nav { position: fixed; top: 0; right: -100%; width: 82%; max-width: 320px; height: 100%; background: white; z-index: 1999; display: flex; flex-direction: column; transition: right 0.35s cubic-bezier(0.4,0,0.2,1); box-shadow: -8px 0 40px rgba(0,0,0,0.18); overflow-y: auto; }
+    .mob-nav.open { right: 0; }
+    .mob-nav-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--gray); background: var(--blue); }
+    .mob-nav-head .mob-logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 900; color: white; }
+    .mob-nav-head .mob-logo span { color: var(--gold); }
+    .mob-nav-close { background: rgba(255,255,255,0.12); border: none; color: white; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .mob-nav-links { padding: 12px 0; flex: 1; }
+    .mob-nav-links a { display: flex; align-items: center; gap: 12px; padding: 13px 22px; font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(0,0,0,0.04); transition: background 0.15s, color 0.15s; }
+    .mob-nav-links a i { width: 20px; text-align: center; color: var(--red); font-size: 14px; }
+    .mob-nav-links a:hover { background: var(--gray); color: var(--red); }
+    .mob-nav-links a.active-mob { background: rgba(206,17,38,0.06); color: var(--red); }
+    .mob-nav-links a.mob-cta { margin: 14px 18px 0; background: var(--red); color: white; border-radius: 50px; justify-content: center; border-bottom: none; padding: 13px 22px; }
+    .mob-nav-links a.mob-cta i { color: white; }
+    .mob-nav-links a.mob-cta:hover { background: #a80e1f; }
+    .mob-nav-links a.mob-cta-2 { margin: 10px 18px 0; background: #25D366; color: white; border-radius: 50px; justify-content: center; border-bottom: none; padding: 13px 22px; }
+    .mob-nav-links a.mob-cta-2 i { color: white; }
+    .mob-nav-footer { padding: 16px 22px; border-top: 1px solid var(--gray); font-size: 12px; color: var(--muted); text-align: center; }
+    .mob-nav-footer strong { color: var(--blue); display: block; font-size: 13px; margin-bottom: 3px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:900px) { .topbar{display:none;} .nav-links{display:none;} .hamburger{display:flex;align-items:center;justify-content:center;} }
+    @media(max-width:600px) { .nav-inner{gap:10px;padding:8px 4%;} .logo img{height:56px !important;} section{padding:52px 4%;} }
+
+    /* ===== PAGE HERO ===== */
     .page-hero {
-      background: linear-gradient(135deg, #001428 0%, var(--blue) 50%, #001428 100%);
+      background: linear-gradient(135deg, #001428 0%, var(--blue) 55%, #001a38 100%);
       padding: 80px 5% 100px;
       position: relative;
       overflow: hidden;
       text-align: center;
     }
-    .page-hero::before {
-      content: '⚡';
-      position: absolute;
-      font-size: 400px;
-      top: -80px; right: -40px;
-      opacity: 0.04;
-      line-height: 1;
-    }
+    .page-hero::before { content:''; position:absolute; top:-60px; right:-60px; width:350px; height:350px; background:rgba(206,17,38,0.1); border-radius:50%; }
+    .page-hero::after { content:''; position:absolute; bottom:-80px; left:10%; width:250px; height:250px; background:rgba(245,158,11,0.06); border-radius:50%; }
     .page-hero-content { position: relative; z-index: 2; color: white; max-width: 760px; margin: 0 auto; }
+    .page-hero-breadcrumb { font-size: 13px; opacity: 0.6; margin-bottom: 14px; letter-spacing: 1px; text-transform: uppercase; }
+    .page-hero-breadcrumb a { color: var(--gold); text-decoration: none; }
     .page-hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 16px; border-radius: 50px; margin-bottom: 20px; }
     .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(38px, 5.5vw, 64px); font-weight: 900; line-height: 1.1; margin-bottom: 18px; }
     .page-hero h1 span { color: var(--gold); }
     .page-hero p { font-size: 17px; opacity: 0.8; line-height: 1.7; margin-bottom: 32px; }
     .hero-pills { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-    .hero-pill { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.85); font-size: 13px; padding: 6px 16px; border-radius: 50px; cursor: pointer; transition: all 0.2s; }
+    .hero-pill { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 600; padding: 7px 18px; border-radius: 50px; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
     .hero-pill:hover, .hero-pill.active { background: var(--red); border-color: var(--red); color: white; }
 
-    /* CARS GRID */
-    .cars-section { padding: 60px 5%; }
-    .cars-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; flex-wrap: wrap; gap: 16px; }
+    /* ===== CARS SECTION ===== */
+    section { padding: 64px 5%; }
     .section-label { font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
     .section-title { font-family: 'Playfair Display', serif; font-size: clamp(26px, 3.5vw, 38px); font-weight: 900; color: var(--blue); line-height: 1.2; }
     .section-title span { color: var(--red); }
-    .cars-count { font-size: 14px; color: var(--muted); }
+
+    .cars-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+    .cars-count { font-size: 14px; color: var(--muted); background: white; padding: 6px 16px; border-radius: 50px; border: 1px solid #e5e7eb; }
 
     /* FILTER BAR */
     .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
@@ -85,137 +119,92 @@
     .filter-btn.active { background: var(--blue); border-color: var(--blue); color: white; }
 
     /* CAR CARDS */
-    .cars-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; }
-    .car-card {
-      background: white;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 4px 24px rgba(0,56,101,0.08);
-      transition: all 0.35s ease;
-      position: relative;
-    }
+    .cars-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 28px; }
+    .car-card { background: white; border-radius: 22px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,56,101,0.08); transition: all 0.35s ease; position: relative; }
     .car-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,56,101,0.16); }
-    .car-image-wrap { position: relative; overflow: hidden; background: var(--gray); }
-    .car-image-wrap img { width: 100%; height: 220px; object-fit: cover; transition: transform 0.5s ease; display: block; }
+    .car-image-wrap { position: relative; overflow: hidden; background: var(--gray); height: 220px; }
+    .car-image-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; }
     .car-card:hover .car-image-wrap img { transform: scale(1.05); }
-    .car-image-placeholder { width: 100%; height: 220px; background: linear-gradient(145deg, #e8f0f8, #d0e4f8); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--blue-light); font-size: 52px; }
-    .car-image-placeholder span { font-size: 13px; margin-top: 8px; opacity: 0.6; }
+    .car-image-placeholder { width: 100%; height: 100%; background: linear-gradient(145deg, #e8f0f8, #d0e4f8); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--blue-light); font-size: 52px; }
+    .car-image-placeholder span { font-size: 13px; margin-top: 8px; opacity: 0.6; font-family:'DM Sans',sans-serif; }
     .car-badge { position: absolute; top: 14px; left: 14px; display: flex; gap: 6px; flex-wrap: wrap; }
     .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 50px; letter-spacing: 0.5px; text-transform: uppercase; }
-    .badge-ev { background: rgba(34,197,94,0.15); color: #16a34a; border: 1px solid rgba(34,197,94,0.3); }
+    .badge-ev { background: rgba(34,197,94,0.9); color: white; }
     .badge-new { background: var(--blue); color: white; }
     .badge-hot { background: var(--red); color: white; }
     .badge-premium { background: linear-gradient(90deg, #b45309, #d97706); color: white; }
     .badge-coming { background: rgba(139,92,246,0.15); color: #7c3aed; border: 1px solid rgba(139,92,246,0.3); }
-    .car-wishlist { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 16px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: 0.2s; border: none; }
+    .badge-price { background: var(--blue); color: white; }
+    .car-wishlist { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 16px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: 0.2s; border: none; }
     .car-wishlist:hover { color: var(--red); }
-    .car-body { padding: 22px 22px 24px; }
-    .car-brand { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
-    .car-name { font-size: 20px; font-weight: 800; color: var(--blue); margin-bottom: 4px; line-height: 1.2; }
-    .car-variant { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-    .car-specs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .car-spec { display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: #374151; background: var(--gray); padding: 5px 10px; border-radius: 8px; font-weight: 500; }
-    .car-spec i { color: var(--blue); font-size: 11px; }
-    .car-price-row { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 16px; border-top: 1px solid var(--gray); }
-    .car-price { }
-    .car-price .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
-    .car-price .amount { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--blue); }
-    .car-price .amount span { font-size: 13px; font-weight: 600; color: var(--muted); font-family: 'DM Sans', sans-serif; }
-    .car-price .emi { font-size: 12px; color: var(--green); font-weight: 600; margin-top: 2px; }
-    .car-price .coming-price { font-size: 16px; color: #7c3aed; font-weight: 700; font-family: 'DM Sans', sans-serif; }
-    .btn-enquire {
-      background: var(--red);
-      color: white;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 50px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-      white-space: nowrap;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-enquire:hover { background: #a80e1f; transform: scale(1.03); }
-    .btn-enquire-outline {
-      background: transparent;
-      color: var(--blue);
-      border: 2px solid var(--blue);
-      padding: 9px 20px;
-      border-radius: 50px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-      white-space: nowrap;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-enquire-outline:hover { background: var(--blue); color: white; }
 
-    /* FINANCE BAND */
+    .car-body { padding: 20px 22px 22px; }
+    .car-brand { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin-bottom: 4px; }
+    .car-name { font-size: 20px; font-weight: 800; color: var(--blue); margin-bottom: 4px; line-height: 1.2; font-family:'Playfair Display',serif; }
+    .car-variant { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .car-specs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .car-spec { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #374151; background: var(--gray); padding: 4px 10px; border-radius: 8px; font-weight: 500; }
+    .car-spec i { color: var(--blue); font-size: 10px; }
+
+    .car-price-row { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 14px; border-top: 1px solid var(--gray); gap: 10px; }
+    .car-price .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+    .car-price .amount { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 900; color: var(--blue); line-height: 1.1; }
+    .car-price .amount .unit { font-size: 12px; font-weight: 600; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+    .car-price .emi-tag { font-size: 11.5px; color: #16a34a; font-weight: 600; margin-top: 3px; }
+    .car-price .coming-tag { font-size: 14px; color: #7c3aed; font-weight: 700; }
+
+    .btn-enquire { background: var(--red); color: white; border: none; padding: 10px 18px; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-enquire:hover { background: #a80e1f; transform: scale(1.03); }
+    .btn-prebook { background: #7c3aed; color: white; border: none; padding: 10px 18px; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .btn-prebook:hover { background: #5b21b6; }
+
+    /* ===== FINANCE BAND ===== */
     .finance-band { background: var(--blue); padding: 64px 5%; }
-    .finance-band-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .finance-band-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
     .finance-band h2 { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 900; color: white; margin-bottom: 14px; }
     .finance-band h2 span { color: var(--gold); }
     .finance-band p { color: rgba(255,255,255,0.75); font-size: 15px; line-height: 1.7; margin-bottom: 24px; }
     .finance-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .fstat { background: rgba(255,255,255,0.08); border-radius: 14px; padding: 20px 18px; border: 1px solid rgba(255,255,255,0.08); }
-    .fstat .num { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 900; color: var(--gold); }
-    .fstat .lbl { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 4px; }
+    .fstat { background: rgba(255,255,255,0.08); border-radius: 14px; padding: 18px 16px; border: 1px solid rgba(255,255,255,0.08); }
+    .fstat .fnum { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 900; color: var(--gold); }
+    .fstat .flbl { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 3px; }
     .finance-cta { display: flex; flex-direction: column; gap: 14px; }
-    .finance-cta a {
-      display: flex; align-items: center; gap: 14px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 16px;
-      padding: 18px 20px;
-      color: white;
-      text-decoration: none;
-      transition: all 0.3s;
-    }
+    .finance-cta a { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 18px 20px; color: white; text-decoration: none; transition: all 0.3s; }
     .finance-cta a:hover { background: rgba(255,255,255,0.14); transform: translateX(6px); }
-    .finance-cta a i { font-size: 22px; color: var(--gold); width: 28px; text-align: center; }
+    .finance-cta a i { font-size: 22px; color: var(--gold); width: 28px; text-align: center; flex-shrink: 0; }
     .finance-cta a div strong { display: block; font-size: 15px; margin-bottom: 2px; }
     .finance-cta a div span { font-size: 13px; opacity: 0.65; }
 
-    /* WHY SECTION */
-    .why-section { padding: 72px 5%; background: white; }
+    /* ===== WHY SECTION ===== */
+    .why-section { background: white; padding: 72px 5%; }
     .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
     .why-card { text-align: center; padding: 32px 20px; background: var(--gray); border-radius: 18px; transition: all 0.3s; }
     .why-card:hover { background: var(--blue); color: white; transform: translateY(-6px); }
-    .why-card:hover .why-icon { background: rgba(255,255,255,0.15); color: var(--gold); }
-    .why-card:hover p { color: rgba(255,255,255,0.75); }
     .why-icon { width: 60px; height: 60px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--blue); margin: 0 auto 18px; transition: all 0.3s; box-shadow: 0 4px 16px rgba(0,56,101,0.1); }
+    .why-card:hover .why-icon { background: rgba(255,255,255,0.15); color: var(--gold); }
     .why-card h3 { font-size: 16px; font-weight: 700; color: var(--blue); margin-bottom: 10px; transition: color 0.3s; }
     .why-card:hover h3 { color: white; }
     .why-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; transition: color 0.3s; }
+    .why-card:hover p { color: rgba(255,255,255,0.75); }
 
-    /* CTA BAND */
+    /* ===== CTA BAND ===== */
     .cta-band { padding: 80px 5%; background: linear-gradient(135deg, var(--red) 0%, #8b0a1a 100%); text-align: center; position: relative; overflow: hidden; }
-    .cta-band::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%); }
-    .cta-band h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 42px); font-weight: 900; color: white; margin-bottom: 14px; position: relative; }
-    .cta-band p { color: rgba(255,255,255,0.8); font-size: 16px; margin-bottom: 32px; position: relative; }
-    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+    .cta-band h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 42px); font-weight: 900; color: white; margin-bottom: 14px; }
+    .cta-band p { color: rgba(255,255,255,0.8); font-size: 16px; margin-bottom: 32px; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
     .cta-btn-w { display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: white; padding: 14px 28px; border-radius: 50px; font-size: 15px; font-weight: 700; text-decoration: none; transition: all 0.3s; }
     .cta-btn-w:hover { background: #1da851; transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
     .cta-btn-ph { display: inline-flex; align-items: center; gap: 10px; background: white; color: var(--red); padding: 14px 28px; border-radius: 50px; font-size: 15px; font-weight: 700; text-decoration: none; transition: all 0.3s; }
     .cta-btn-ph:hover { background: var(--gray); transform: translateY(-3px); }
 
-    footer { background: #001428; color: rgba(255,255,255,0.7); padding: 60px 5% 30px; }
+    /* ===== FOOTER ===== */
+    footer { background: #001025; color: rgba(255,255,255,0.75); padding: 60px 5% 30px; }
     .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; margin-bottom: 50px; }
     .footer-brand p { font-size: 13.5px; line-height: 1.8; opacity: 0.7; margin-bottom: 20px; margin-top: 14px; }
     .footer-socials { display: flex; gap: 10px; }
-    .soc-btn { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.08); color: white; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 14px; transition: 0.2s; }
+    .soc-btn { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.3s; font-size: 15px; }
     .soc-btn:hover { background: var(--red); }
-    .footer-col h4 { color: white; font-weight: 700; margin-bottom: 18px; font-size: 15px; }
+    .footer-col h4 { color: white; font-weight: 700; margin-bottom: 18px; font-size: 15px; letter-spacing: 0.5px; }
     .footer-col ul { list-style: none; }
     .footer-col ul li { margin-bottom: 10px; }
     .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13.5px; transition: 0.2s; }
@@ -223,11 +212,16 @@
     .footer-contact-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; margin-bottom: 12px; opacity: 0.75; }
     .footer-contact-item i { color: var(--red); margin-top: 2px; }
     .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; flex-wrap: wrap; gap: 10px; }
-    .float-btns { position: fixed; bottom: 28px; right: 24px; display: flex; flex-direction: column; gap: 12px; z-index: 9999; }
-    .float-btn { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,0.2); transition: transform 0.2s; color: white; }
-    .float-btn:hover { transform: scale(1.1); }
-    .float-wa { background: #25D366; }
-    .float-ph { background: var(--blue); }
+
+    /* ===== FLOATING CTAs ===== */
+    .float-ctas { position: fixed; bottom: 28px; right: 24px; display: flex; flex-direction: column; gap: 12px; z-index: 998; }
+    .float-btn { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,0.25); transition: transform 0.3s, box-shadow 0.3s; }
+    .float-btn:hover { transform: scale(1.12); }
+    .fb-wa { background: #25D366; }
+    .fb-call { background: var(--blue); }
+    .float-btn-wrap { position: relative; display: flex; align-items: center; }
+    .float-label { position: absolute; right: 64px; background: var(--text); color: white; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: 0.2s; }
+    .float-btn-wrap:hover .float-label { opacity: 1; }
 
     @media(max-width:1024px) { .why-grid{grid-template-columns:1fr 1fr;} .finance-band-inner{grid-template-columns:1fr;gap:36px;} .footer-grid{grid-template-columns:1fr 1fr;} }
     @media(max-width:600px) { .why-grid{grid-template-columns:1fr 1fr;} .cars-grid{grid-template-columns:1fr;} .footer-grid{grid-template-columns:1fr;} .finance-stats{grid-template-columns:1fr 1fr;} }
@@ -235,6 +229,7 @@
 </head>
 <body>
 
+<!-- TOP BAR -->
 <div class="topbar">
   <div class="topbar-left">
     <span><i class="fas fa-map-marker-alt"></i> Panipokhari, Kathmandu – Opp. NIMB Bank</span>
@@ -246,43 +241,76 @@
   </div>
 </div>
 
+<!-- EMI STRIP -->
 <div class="emi-strip">
-  ⚡ Nepal's Largest Electric Car Showroom — <strong>Xpeng, GAC Aion, Ridaara, Henry Volts, Deepal & more</strong> | Easy EMI Available!
+  ⚡ <strong>Nepal's Largest Electric Car Showroom</strong><span class="emi-hide"> — Xpeng, GAC Aion, Ridaara & more | Easy EMI @ 5% Interest!</span>
 </div>
 
+<!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="logo">
-      <img src="logo.png" alt="TapaikoBazar Logo" style="height:80px; width:auto;">
+    <a href="../index.html" class="logo">
+      <img src="../logo.png" alt="TapaikoBazar Logo" style="height:90px; width:auto;">
     </a>
-    <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
     <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="electric-cars.html" class="active">Electric Cars</a>
+      <a href="index.html#ev-vans">EV Vans</a>
+      <a href="index.html#ev-scooters">EV Scooters</a>
+      <a href="index.html#bikes">ICE Bikes</a>
+      <a href="index.html#exchange">Exchange</a>
+      <a href="electric cars.html" class="active">Electric Cars</a>
+      <a href="index.html#emi-policy">EMI Policy</a>
       <a href="about.html">About Us</a>
       <a href="contact.html" class="nav-cta"><i class="fas fa-phone-alt"></i> Contact Us</a>
     </div>
+    <button class="hamburger" onclick="openMobNav()" aria-label="Open menu">
+      <i class="fas fa-bars"></i>
+    </button>
   </div>
 </nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav-overlay" id="mobNavOverlay" onclick="closeMobNav()"></div>
+<div class="mob-nav" id="mobNav">
+  <div class="mob-nav-head">
+    <span class="mob-logo">Tapaiko<span>Bazar</span></span>
+    <button class="mob-nav-close" onclick="closeMobNav()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mob-nav-links">
+    <a href="index.html#ev-vans"><i class="fas fa-bolt"></i> EV Vans</a>
+    <a href="index.html#ev-scooters"><i class="fas fa-motorcycle"></i> EV Scooters</a>
+    <a href="electric cars.html" class="active-mob"><i class="fas fa-car"></i> Electric Cars</a>
+    <a href="index.html#bikes"><i class="fas fa-motorcycle"></i> ICE Bikes</a>
+    <a href="index.html#exchange"><i class="fas fa-exchange-alt"></i> Exchange</a>
+    <a href="index.html#emi-policy"><i class="fas fa-percent"></i> EMI Policy</a>
+    <a href="about.html"><i class="fas fa-info-circle"></i> About Us</a>
+    <a href="contact.html" class="mob-cta"><i class="fas fa-phone-alt"></i> Contact Us</a>
+    <a href="https://wa.me/9779820115040" class="mob-cta-2" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+  </div>
+  <div class="mob-nav-footer">
+    <strong>Panipokhari, Kathmandu</strong>
+    01-5917150 &nbsp;|&nbsp; 9820115040
+  </div>
+</div>
 
 <!-- PAGE HERO -->
 <div class="page-hero">
   <div class="page-hero-content">
+    <div class="page-hero-breadcrumb"><a href="index.html">Home</a> &nbsp;›&nbsp; Electric Cars</div>
     <div class="page-hero-badge"><i class="fas fa-bolt"></i> Nepal's Largest EV Car Collection</div>
     <h1>Electric Cars in <span>Nepal</span></h1>
-    <p>Premium electric cars with easy EMI financing. No collateral needed. Drive the future from Kathmandu's largest EV showroom.</p>
+    <p>Premium electric cars from Xpeng, GAC Aion, Ridaara & more. Easy EMI financing — no collateral needed. Drive the future from Kathmandu's largest EV showroom.</p>
     <div class="hero-pills">
-      <button class="hero-pill active" onclick="filterCars('all', this)">All Models</button>
-      <button class="hero-pill" onclick="filterCars('premium', this)">Premium</button>
-      <button class="hero-pill" onclick="filterCars('suv', this)">SUV</button>
-      <button class="hero-pill" onclick="filterCars('sedan', this)">Sedan / Hatch</button>
-      <button class="hero-pill" onclick="filterCars('coming', this)">Coming Soon</button>
+      <button class="hero-pill active" onclick="filterCars('all',this)">All Models</button>
+      <button class="hero-pill" onclick="filterCars('premium',this)">Premium</button>
+      <button class="hero-pill" onclick="filterCars('suv',this)">SUV</button>
+      <button class="hero-pill" onclick="filterCars('sedan',this)">Sedan / Hatch</button>
+      <button class="hero-pill" onclick="filterCars('coming',this)">Coming Soon</button>
     </div>
   </div>
 </div>
 
 <!-- CARS SECTION -->
-<section class="cars-section">
+<section>
   <div class="cars-header">
     <div>
       <div class="section-label">Electric Cars Available in Nepal</div>
@@ -292,11 +320,11 @@
   </div>
 
   <div class="filter-bar">
-    <button class="filter-btn active" onclick="filterCars('all', this)">All Models</button>
-    <button class="filter-btn" onclick="filterCars('premium', this)">Premium</button>
-    <button class="filter-btn" onclick="filterCars('suv', this)">SUV</button>
-    <button class="filter-btn" onclick="filterCars('sedan', this)">Sedan / Hatch</button>
-    <button class="filter-btn" onclick="filterCars('coming', this)">Coming Soon</button>
+    <button class="filter-btn active" onclick="filterCars('all',this)">All Models</button>
+    <button class="filter-btn" onclick="filterCars('premium',this)">Premium</button>
+    <button class="filter-btn" onclick="filterCars('suv',this)">SUV</button>
+    <button class="filter-btn" onclick="filterCars('sedan',this)">Sedan / Hatch</button>
+    <button class="filter-btn" onclick="filterCars('coming',this)">Coming Soon</button>
   </div>
 
   <div class="cars-grid" id="carsGrid">
@@ -304,30 +332,32 @@
     <!-- XPENG G6 -->
     <div class="car-card" data-cat="premium suv">
       <div class="car-image-wrap">
-        <img src="https://ev-database.org/img/auto/Xpeng-G6/Xpeng-G6-01@2x.jpg" alt="Xpeng G6 Nepal" onerror="this.parentNode.innerHTML='<div class=car-image-placeholder><i class=fas fa-car></i><span>Xpeng G6</span></div>'">
+        <img src="https://xpeng.cgmotors.com.np/gac/g6images/G6/G6banner-new.jpg"
+             onerror="this.parentNode.innerHTML='<div class=car-image-placeholder><i class=fas fa-car-side></i><span>Xpeng G6</span></div>'"
+             alt="Xpeng G6 Nepal - Electric SUV">
         <div class="car-badge">
           <span class="badge badge-ev">⚡ EV</span>
           <span class="badge badge-premium">Premium</span>
         </div>
-        <button class="car-wishlist"><i class="far fa-heart"></i></button>
+        <button class="car-wishlist" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
       </div>
       <div class="car-body">
-        <div class="car-brand">Xpeng</div>
+        <div class="car-brand">Xpeng – CG Motors Nepal</div>
         <div class="car-name">G6</div>
-        <div class="car-variant">Smart Electric SUV | All-Wheel Drive Option</div>
+        <div class="car-variant">Coupe SUV | RWD Standard Range | 5-Star Euro NCAP</div>
         <div class="car-specs">
-          <div class="car-spec"><i class="fas fa-bolt"></i> Electric</div>
-          <div class="car-spec"><i class="fas fa-road"></i> 580 km Range</div>
+          <div class="car-spec"><i class="fas fa-bolt"></i> 190 kW Motor</div>
+          <div class="car-spec"><i class="fas fa-road"></i> 435 km Range</div>
           <div class="car-spec"><i class="fas fa-car-side"></i> SUV</div>
-          <div class="car-spec"><i class="fas fa-users"></i> 5 Seater</div>
+          <div class="car-spec"><i class="fas fa-tachometer-alt"></i> 0–100 in 6.9s</div>
         </div>
         <div class="car-price-row">
           <div class="car-price">
-            <div class="label">Starting Price</div>
-            <div class="amount">Contact <span>for Price</span></div>
-            <div class="emi">✔ Easy EMI Available</div>
+            <div class="label">Price in Nepal</div>
+            <div class="amount">NPR 84.99L <span class="unit"></span></div>
+            <div class="emi-tag">✔ Easy EMI | 8-Yr Battery Warranty</div>
           </div>
-          <a href="https://wa.me/9779820115040?text=Hello%20TapaikoBazar%21%20I%27m%20interested%20in%20the%20Xpeng%20G6." class="btn-enquire" target="_blank">
+          <a href="https://wa.me/9779820115040?text=I'm interested in the Xpeng G6 Electric SUV" class="btn-enquire" target="_blank">
             <i class="fab fa-whatsapp"></i> Enquire
           </a>
         </div>
@@ -337,17 +367,19 @@
     <!-- GAC AION V -->
     <div class="car-card" data-cat="premium suv">
       <div class="car-image-wrap">
-        <img src="https://gacanepalevsolution.com.np/wp-content/uploads/2024/01/Aion-V.jpg" alt="GAC Aion V Nepal" onerror="this.parentNode.innerHTML='<div class=car-image-placeholder><i class=fas fa-car></i><span>GAC Aion V</span></div>'">
+        <img src="https://www.gneenev.com/d/files/1(10).jpg"
+             onerror="this.parentNode.innerHTML='<div class=car-image-placeholder><i class=fas fa-car-side></i><span>GAC Aion V</span></div>'"
+             alt="GAC Aion V Nepal">
         <div class="car-badge">
           <span class="badge badge-ev">⚡ EV</span>
           <span class="badge badge-new">New</span>
         </div>
-        <button class="car-wishlist"><i class="far fa-heart"></i></button>
+        <button class="car-wishlist" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
       </div>
       <div class="car-body">
         <div class="car-brand">GAC Aion</div>
         <div class="car-name">Aion V</div>
-        <div class="car-variant">Premium Electric SUV | Long Range</div>
+        <div class="car-variant">Premium Electric SUV | Long Range | Level 2+ ADAS</div>
         <div class="car-specs">
           <div class="car-spec"><i class="fas fa-bolt"></i> Electric</div>
           <div class="car-spec"><i class="fas fa-road"></i> 500+ km</div>
@@ -357,10 +389,10 @@
         <div class="car-price-row">
           <div class="car-price">
             <div class="label">Starting Price</div>
-            <div class="amount">Contact <span>for Price</span></div>
-            <div class="emi">✔ Easy EMI Available</div>
+            <div class="amount">Contact <span class="unit">for Price</span></div>
+            <div class="emi-tag">✔ Easy EMI Available</div>
           </div>
-          <a href="https://wa.me/9779820115040?text=Hello%20TapaikoBazar%21%20I%27m%20interested%20in%20the%20GAC%20Aion%20V." class="btn-enquire" target="_blank">
+          <a href="https://wa.me/9779820115040?text=I'm interested in the GAC Aion V Electric SUV" class="btn-enquire" target="_blank">
             <i class="fab fa-whatsapp"></i> Enquire
           </a>
         </div>
@@ -370,17 +402,19 @@
     <!-- GAC AION Y -->
     <div class="car-card" data-cat="suv">
       <div class="car-image-wrap">
-        <img src="https://gacanepalevsolution.com.np/wp-content/uploads/2024/01/Aion-Y.jpg" alt="GAC Aion Y Nepal" onerror="this.parentNode.innerHTML='<div class=car-image-placeholder><i class=fas fa-car></i><span>GAC Aion Y</span></div>'">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/2021_GAC_Aion_Y_%28front%29.jpg"
+             onerror="this.parentNode.innerHTML='<div class=car-image-placeholder><i class=fas fa-car-side></i><span>GAC Aion Y</span></div>'"
+             alt="GAC Aion Y Nepal">
         <div class="car-badge">
           <span class="badge badge-ev">⚡ EV</span>
           <span class="badge badge-hot">🔥 Popular</span>
         </div>
-        <button class="car-wishlist"><i class="far fa-heart"></i></button>
+        <button class="car-wishlist" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
       </div>
       <div class="car-body">
         <div class="car-brand">GAC Aion</div>
         <div class="car-name">Aion Y</div>
-        <div class="car-variant">Compact Electric SUV | Best Value</div>
+        <div class="car-variant">Compact Electric SUV | Best Value for Money</div>
         <div class="car-specs">
           <div class="car-spec"><i class="fas fa-bolt"></i> Electric</div>
           <div class="car-spec"><i class="fas fa-road"></i> 430 km</div>
@@ -390,10 +424,10 @@
         <div class="car-price-row">
           <div class="car-price">
             <div class="label">Starting Price</div>
-            <div class="amount">Contact <span>for Price</span></div>
-            <div class="emi">✔ Easy EMI Available</div>
+            <div class="amount">Contact <span class="unit">for Price</span></div>
+            <div class="emi-tag">✔ Easy EMI Available</div>
           </div>
-          <a href="https://wa.me/9779820115040?text=Hello%20TapaikoBazar%21%20I%27m%20interested%20in%20the%20GAC%20Aion%20Y." class="btn-enquire" target="_blank">
+          <a href="https://wa.me/9779820115040?text=I'm interested in the GAC Aion Y Electric SUV" class="btn-enquire" target="_blank">
             <i class="fab fa-whatsapp"></i> Enquire
           </a>
         </div>
@@ -403,17 +437,19 @@
     <!-- RIDAARA 2WD -->
     <div class="car-card" data-cat="suv">
       <div class="car-image-wrap">
-        <div class="car-image-placeholder"><i class="fas fa-car-side"></i><span>Ridaara 2WD</span></div>
+        <img src="../pictures/Riddara-tapaikobazar-2d.webp"
+             onerror="this.parentNode.innerHTML='<div class=car-image-placeholder><i class=fas fa-car-side></i><span>Ridaara 2WD</span></div>'"
+             alt="Ridaara 2WD Electric SUV Nepal">
         <div class="car-badge">
           <span class="badge badge-ev">⚡ EV</span>
           <span class="badge badge-new">New</span>
         </div>
-        <button class="car-wishlist"><i class="far fa-heart"></i></button>
+        <button class="car-wishlist" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
       </div>
       <div class="car-body">
         <div class="car-brand">Ridaara</div>
         <div class="car-name">Ridaara 2WD</div>
-        <div class="car-variant">Electric SUV | Standard Drive</div>
+        <div class="car-variant">Electric SUV | Rear-Wheel Drive | Long Range</div>
         <div class="car-specs">
           <div class="car-spec"><i class="fas fa-bolt"></i> Electric</div>
           <div class="car-spec"><i class="fas fa-road"></i> Long Range</div>
@@ -423,10 +459,10 @@
         <div class="car-price-row">
           <div class="car-price">
             <div class="label">Starting Price</div>
-            <div class="amount">Contact <span>for Price</span></div>
-            <div class="emi">✔ Easy EMI Available</div>
+            <div class="amount">Contact <span class="unit">for Price</span></div>
+            <div class="emi-tag">✔ Easy EMI Available</div>
           </div>
-          <a href="https://wa.me/9779820115040?text=Hello%20TapaikoBazar%21%20I%27m%20interested%20in%20the%20Ridaara%202WD." class="btn-enquire" target="_blank">
+          <a href="https://wa.me/9779820115040?text=I'm interested in the Ridaara 2WD Electric SUV" class="btn-enquire" target="_blank">
             <i class="fab fa-whatsapp"></i> Enquire
           </a>
         </div>
@@ -436,50 +472,54 @@
     <!-- RIDAARA 4WD -->
     <div class="car-card" data-cat="premium suv">
       <div class="car-image-wrap">
-        <div class="car-image-placeholder"><i class="fas fa-car-side"></i><span>Ridaara 4WD</span></div>
+        <img src="../pictures/riddara-tapaikobazar.png"
+             onerror="this.parentNode.innerHTML='<div class=car-image-placeholder><i class=fas fa-car-side></i><span>Ridaara 4WD</span></div>'"
+             alt="Ridaara 4WD Electric SUV Nepal">
         <div class="car-badge">
           <span class="badge badge-ev">⚡ EV</span>
           <span class="badge badge-premium">AWD</span>
         </div>
-        <button class="car-wishlist"><i class="far fa-heart"></i></button>
+        <button class="car-wishlist" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
       </div>
       <div class="car-body">
         <div class="car-brand">Ridaara</div>
         <div class="car-name">Ridaara 4WD</div>
-        <div class="car-variant">Electric SUV | All-Wheel Drive</div>
+        <div class="car-variant">Electric SUV | All-Wheel Drive | Performance</div>
         <div class="car-specs">
           <div class="car-spec"><i class="fas fa-bolt"></i> Electric</div>
-          <div class="car-spec"><i class="fas fa-cogs"></i> 4WD</div>
+          <div class="car-spec"><i class="fas fa-cogs"></i> 4WD / AWD</div>
           <div class="car-spec"><i class="fas fa-car-side"></i> SUV</div>
           <div class="car-spec"><i class="fas fa-users"></i> 5 Seater</div>
         </div>
         <div class="car-price-row">
           <div class="car-price">
             <div class="label">Starting Price</div>
-            <div class="amount">Contact <span>for Price</span></div>
-            <div class="emi">✔ Easy EMI Available</div>
+            <div class="amount">Contact <span class="unit">for Price</span></div>
+            <div class="emi-tag">✔ Easy EMI Available</div>
           </div>
-          <a href="https://wa.me/9779820115040?text=Hello%20TapaikoBazar%21%20I%27m%20interested%20in%20the%20Ridaara%204WD." class="btn-enquire" target="_blank">
+          <a href="https://wa.me/9779820115040?text=I'm interested in the Ridaara 4WD Electric SUV" class="btn-enquire" target="_blank">
             <i class="fab fa-whatsapp"></i> Enquire
           </a>
         </div>
       </div>
     </div>
 
-    <!-- DAYUN HENRY VOLTS H -->
+    <!-- HENRY VOLTS H -->
     <div class="car-card" data-cat="sedan suv">
       <div class="car-image-wrap">
-        <div class="car-image-placeholder"><i class="fas fa-car"></i><span>Henry Volts H</span></div>
+        <img src="https://carpricesnepal.com/assets/img/product/product-6687861a6c457Henry-Volts-Model-H.webp"
+             onerror="this.parentNode.innerHTML='<div class=car-image-placeholder><i class=fas fa-car></i><span>Henry Volts H</span></div>'"
+             alt="Dayun Henry Volts Model H Nepal">
         <div class="car-badge">
           <span class="badge badge-ev">⚡ EV</span>
           <span class="badge badge-new">New</span>
         </div>
-        <button class="car-wishlist"><i class="far fa-heart"></i></button>
+        <button class="car-wishlist" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
       </div>
       <div class="car-body">
-        <div class="car-brand">Dayun</div>
-        <div class="car-name">Henry Volts Model H</div>
-        <div class="car-variant">Electric Sedan | Smart Drive</div>
+        <div class="car-brand">Dayun – Henry Volts</div>
+        <div class="car-name">Model H</div>
+        <div class="car-variant">Electric Sedan | Smart Drive | Spacious Interior</div>
         <div class="car-specs">
           <div class="car-spec"><i class="fas fa-bolt"></i> Electric</div>
           <div class="car-spec"><i class="fas fa-road"></i> Long Range</div>
@@ -489,10 +529,10 @@
         <div class="car-price-row">
           <div class="car-price">
             <div class="label">Starting Price</div>
-            <div class="amount">Contact <span>for Price</span></div>
-            <div class="emi">✔ Easy EMI Available</div>
+            <div class="amount">Contact <span class="unit">for Price</span></div>
+            <div class="emi-tag">✔ Easy EMI Available</div>
           </div>
-          <a href="https://wa.me/9779820115040?text=Hello%20TapaikoBazar%21%20I%27m%20interested%20in%20the%20Dayun%20Henry%20Volts%20Model%20H." class="btn-enquire" target="_blank">
+          <a href="https://wa.me/9779820115040?text=I'm interested in the Dayun Henry Volts Model H" class="btn-enquire" target="_blank">
             <i class="fab fa-whatsapp"></i> Enquire
           </a>
         </div>
@@ -502,29 +542,32 @@
     <!-- HENRY VOLTS C -->
     <div class="car-card" data-cat="sedan">
       <div class="car-image-wrap">
-        <div class="car-image-placeholder"><i class="fas fa-car"></i><span>Henry Volts C</span></div>
+        <img src="https://techlekh.com/wp-content/uploads/2024/09/Henrey-Volts-HEV300.png"
+             onerror="this.parentNode.innerHTML='<div class=car-image-placeholder><i class=fas fa-car></i><span>Henry Volts C</span></div>'"
+             alt="Henry Volts Model C Nepal">
         <div class="car-badge">
           <span class="badge badge-ev">⚡ EV</span>
+          <span class="badge badge-hot">Value Pick</span>
         </div>
-        <button class="car-wishlist"><i class="far fa-heart"></i></button>
+        <button class="car-wishlist" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
       </div>
       <div class="car-body">
-        <div class="car-brand">Sushil Shangroula Pick</div>
-        <div class="car-name">Henry Volts Model C</div>
-        <div class="car-variant">Compact Electric | Efficient & Affordable</div>
+        <div class="car-brand">Dayun – Henry Volts</div>
+        <div class="car-name">Model C</div>
+        <div class="car-variant">Compact Electric | City-Perfect | Efficient</div>
         <div class="car-specs">
           <div class="car-spec"><i class="fas fa-bolt"></i> Electric</div>
-          <div class="car-spec"><i class="fas fa-road"></i> Urban Range</div>
+          <div class="car-spec"><i class="fas fa-city"></i> Urban Range</div>
           <div class="car-spec"><i class="fas fa-car"></i> Hatchback</div>
           <div class="car-spec"><i class="fas fa-users"></i> 5 Seater</div>
         </div>
         <div class="car-price-row">
           <div class="car-price">
             <div class="label">Starting Price</div>
-            <div class="amount">Contact <span>for Price</span></div>
-            <div class="emi">✔ Easy EMI Available</div>
+            <div class="amount">Contact <span class="unit">for Price</span></div>
+            <div class="emi-tag">✔ Easy EMI Available</div>
           </div>
-          <a href="https://wa.me/9779820115040?text=Hello%20TapaikoBazar%21%20I%27m%20interested%20in%20Henry%20Volts%20Model%20C." class="btn-enquire" target="_blank">
+          <a href="https://wa.me/9779820115040?text=I'm interested in the Henry Volts Model C" class="btn-enquire" target="_blank">
             <i class="fab fa-whatsapp"></i> Enquire
           </a>
         </div>
@@ -534,17 +577,19 @@
     <!-- NAAMI BOX E3 -->
     <div class="car-card" data-cat="sedan">
       <div class="car-image-wrap">
-        <div class="car-image-placeholder"><i class="fas fa-car"></i><span>Naami Box E3</span></div>
+        <img src="https://dongfengnepal.com/wp-content/uploads/2024/08/New-Project1.png"
+             onerror="this.parentNode.innerHTML='<div class=car-image-placeholder><i class=fas fa-car></i><span>Naami Box E3</span></div>'"
+             alt="Naami Box E3 Nepal">
         <div class="car-badge">
           <span class="badge badge-ev">⚡ EV</span>
           <span class="badge badge-hot">🔥 Value</span>
         </div>
-        <button class="car-wishlist"><i class="far fa-heart"></i></button>
+        <button class="car-wishlist" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
       </div>
       <div class="car-body">
         <div class="car-brand">Naami</div>
         <div class="car-name">Box E3</div>
-        <div class="car-variant">Compact Electric | City-Perfect Design</div>
+        <div class="car-variant">Mini Electric | City-Perfect | Affordable EV</div>
         <div class="car-specs">
           <div class="car-spec"><i class="fas fa-bolt"></i> Electric</div>
           <div class="car-spec"><i class="fas fa-city"></i> City Range</div>
@@ -554,10 +599,10 @@
         <div class="car-price-row">
           <div class="car-price">
             <div class="label">Starting Price</div>
-            <div class="amount">Contact <span>for Price</span></div>
-            <div class="emi">✔ Easy EMI Available</div>
+            <div class="amount">Contact <span class="unit">for Price</span></div>
+            <div class="emi-tag">✔ Easy EMI Available</div>
           </div>
-          <a href="https://wa.me/9779820115040?text=Hello%20TapaikoBazar%21%20I%27m%20interested%20in%20the%20Naami%20Box%20E3." class="btn-enquire" target="_blank">
+          <a href="https://wa.me/9779820115040?text=I'm interested in the Naami Box E3" class="btn-enquire" target="_blank">
             <i class="fab fa-whatsapp"></i> Enquire
           </a>
         </div>
@@ -567,17 +612,19 @@
     <!-- DEEPAL -->
     <div class="car-card" data-cat="premium sedan coming">
       <div class="car-image-wrap">
-        <div class="car-image-placeholder"><i class="fas fa-car"></i><span>Deepal</span></div>
+        <img src="https://www.changaneurope.com/Portals/2/adam/ContentBlocks/CfRkY2zSmkygQRDwi6bUTw/Image/S05_Full_01.png?w=1920&h=960&quality=75&mode=crop&scale=both&format=webp"
+             onerror="this.parentNode.innerHTML='<div class=car-image-placeholder><i class=fas fa-car></i><span>Deepal</span></div>'"
+             alt="Deepal Changan Electric Car Nepal">
         <div class="car-badge">
           <span class="badge badge-ev">⚡ EV</span>
           <span class="badge badge-coming">Coming Soon</span>
         </div>
-        <button class="car-wishlist"><i class="far fa-heart"></i></button>
+        <button class="car-wishlist" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
       </div>
       <div class="car-body">
         <div class="car-brand">Deepal (Changan)</div>
         <div class="car-name">Deepal</div>
-        <div class="car-variant">Luxury Electric | Next-Gen Intelligence</div>
+        <div class="car-variant">Luxury Electric | Next-Gen Intelligence | Huawei Tech</div>
         <div class="car-specs">
           <div class="car-spec"><i class="fas fa-bolt"></i> Electric</div>
           <div class="car-spec"><i class="fas fa-star"></i> Premium</div>
@@ -586,11 +633,11 @@
         </div>
         <div class="car-price-row">
           <div class="car-price">
-            <div class="label">Availability</div>
-            <div class="coming-price">Register Interest</div>
-            <div class="emi">✔ Pre-booking Open</div>
+            <div class="label">Status</div>
+            <div class="coming-tag">Pre-booking Open</div>
+            <div class="emi-tag">✔ Register Interest Now</div>
           </div>
-          <a href="https://wa.me/9779820115040?text=Hello%20TapaikoBazar%21%20I%27m%20interested%20in%20pre-booking%20the%20Deepal." class="btn-enquire" target="_blank">
+          <a href="https://wa.me/9779820115040?text=I want to pre-book the Deepal Electric Car" class="btn-prebook" target="_blank">
             <i class="fab fa-whatsapp"></i> Pre-book
           </a>
         </div>
@@ -600,17 +647,19 @@
     <!-- SERES -->
     <div class="car-card" data-cat="premium suv coming">
       <div class="car-image-wrap">
-        <div class="car-image-placeholder"><i class="fas fa-car-side"></i><span>Seres</span></div>
+        <img src="https://cdn.motor1.com/images/mgl/JljwJ/s3/huawei-seres-sf5-lead-image.webp"
+             onerror="this.parentNode.innerHTML='<div class=car-image-placeholder><i class=fas fa-car-side></i><span>Seres</span></div>'"
+             alt="Seres Huawei Electric Car Nepal">
         <div class="car-badge">
           <span class="badge badge-ev">⚡ EV</span>
           <span class="badge badge-coming">Coming Soon</span>
         </div>
-        <button class="car-wishlist"><i class="far fa-heart"></i></button>
+        <button class="car-wishlist" onclick="toggleWish(this)"><i class="far fa-heart"></i></button>
       </div>
       <div class="car-body">
         <div class="car-brand">Seres (Huawei)</div>
         <div class="car-name">Seres</div>
-        <div class="car-variant">Intelligent Electric | Huawei Smart Drive</div>
+        <div class="car-variant">Intelligent Electric | Huawei Smart Drive AI</div>
         <div class="car-specs">
           <div class="car-spec"><i class="fas fa-bolt"></i> Electric</div>
           <div class="car-spec"><i class="fas fa-brain"></i> Smart AI</div>
@@ -619,11 +668,11 @@
         </div>
         <div class="car-price-row">
           <div class="car-price">
-            <div class="label">Availability</div>
-            <div class="coming-price">Register Interest</div>
-            <div class="emi">✔ Pre-booking Open</div>
+            <div class="label">Status</div>
+            <div class="coming-tag">Pre-booking Open</div>
+            <div class="emi-tag">✔ Register Interest Now</div>
           </div>
-          <a href="https://wa.me/9779820115040?text=Hello%20TapaikoBazar%21%20I%27m%20interested%20in%20pre-booking%20the%20Seres." class="btn-enquire" target="_blank">
+          <a href="https://wa.me/9779820115040?text=I want to pre-book the Seres Electric Car" class="btn-prebook" target="_blank">
             <i class="fab fa-whatsapp"></i> Pre-book
           </a>
         </div>
@@ -638,16 +687,16 @@
   <div class="finance-band-inner">
     <div>
       <h2>Easy EMI for <span>Electric Cars</span></h2>
-      <p>No collateral required. Get your dream EV with just your KYC documents. We partner with leading banks and finance companies to offer Nepal's most accessible EV financing.</p>
+      <p>No collateral required on 20–40% downpayment. Get your dream EV with just your KYC documents. We partner with leading banks and finance companies to offer Nepal's most accessible EV financing.</p>
       <div class="finance-stats">
-        <div class="fstat"><div class="num">5%</div><div class="lbl">Starting Interest Rate</div></div>
-        <div class="fstat"><div class="num">5 Yrs</div><div class="lbl">EMI Tenure</div></div>
-        <div class="fstat"><div class="num">0</div><div class="lbl">Collateral Needed</div></div>
-        <div class="fstat"><div class="num">20%</div><div class="lbl">Min. Downpayment</div></div>
+        <div class="fstat"><div class="fnum">5%</div><div class="flbl">Starting Interest Rate</div></div>
+        <div class="fstat"><div class="fnum">5 Yrs</div><div class="flbl">EMI Tenure</div></div>
+        <div class="fstat"><div class="fnum">20%</div><div class="flbl">Min. Downpayment</div></div>
+        <div class="fstat"><div class="fnum">0</div><div class="flbl">Collateral (20–40% down)</div></div>
       </div>
     </div>
     <div class="finance-cta">
-      <a href="https://wa.me/9779820115040?text=Hello%20TapaikoBazar%21%20I%27d%20like%20to%20know%20about%20EV%20car%20EMI%20options." target="_blank">
+      <a href="https://wa.me/9779820115040?text=I'd like to know about EV car EMI options" target="_blank">
         <i class="fab fa-whatsapp"></i>
         <div><strong>Check Your EMI on WhatsApp</strong><span>Instant response from our finance team</span></div>
       </a>
@@ -656,7 +705,7 @@
         <div><strong>Call Our Finance Team</strong><span>01-5917150 | 9820115040</span></div>
       </a>
       <a href="contact.html">
-        <i class="fas fa-calculator"></i>
+        <i class="fas fa-map-marker-alt"></i>
         <div><strong>Visit Our Showroom</strong><span>Panipokhari, Kathmandu — Free Consultation</span></div>
       </a>
     </div>
@@ -665,7 +714,7 @@
 
 <!-- WHY SECTION -->
 <section class="why-section">
-  <div style="text-align:center; max-width:600px; margin:0 auto 0;">
+  <div style="text-align:center;max-width:600px;margin:0 auto">
     <div class="section-label">Why Choose TapaikoBazar?</div>
     <h2 class="section-title">Nepal's Most <span>Trusted</span> EV Car Dealer</h2>
   </div>
@@ -673,22 +722,22 @@
     <div class="why-card">
       <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
       <h3>Verified Vehicles</h3>
-      <p>Every car is genuine, documented, and comes with proper import paperwork.</p>
+      <p>Every car is genuine, documented, and comes with proper import paperwork and warranty.</p>
     </div>
     <div class="why-card">
       <div class="why-icon"><i class="fas fa-percent"></i></div>
       <h3>Best EMI Rates</h3>
-      <p>5% interest starting rate with 5-year tenure. No hidden fees, no surprises.</p>
+      <p>Starting from 5% interest, 5-year tenure. No hidden fees, no surprises — ever.</p>
     </div>
     <div class="why-card">
       <div class="why-icon"><i class="fas fa-file-alt"></i></div>
       <h3>Only KYC Needed</h3>
-      <p>No guarantor, no property collateral. Just your identity documents to get financed.</p>
+      <p>No guarantor, no property collateral required when you pay 20–40% downpayment.</p>
     </div>
     <div class="why-card">
       <div class="why-icon"><i class="fas fa-car-alt"></i></div>
       <h3>Test Drive Available</h3>
-      <p>Come visit our Panipokhari showroom and experience your EV before you buy.</p>
+      <p>Visit our 12,000 sq.ft. Panipokhari showroom and experience your EV before you buy.</p>
     </div>
   </div>
 </section>
@@ -696,44 +745,45 @@
 <!-- CTA BAND -->
 <div class="cta-band">
   <h2>Ready to Go Electric?</h2>
-  <p>Visit our showroom at Panipokhari or reach us instantly on WhatsApp — we'll help you choose the perfect EV.</p>
+  <p>Visit our showroom at Panipokhari or reach us instantly on WhatsApp — we'll help you find the perfect electric car.</p>
   <div class="cta-btns">
-    <a href="https://wa.me/9779820115040?text=Hello%20TapaikoBazar%21%20I%27m%20interested%20in%20Electric%20Cars." class="cta-btn-w" target="_blank"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+    <a href="https://wa.me/9779820115040?text=I'm interested in Electric Cars at TapaikoBazar" class="cta-btn-w" target="_blank"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
     <a href="tel:+977015917150" class="cta-btn-ph"><i class="fas fa-phone-alt"></i> Call Now: 01-5917150</a>
   </div>
 </div>
 
+<!-- FOOTER -->
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <img src="logo.png" alt="TapaikoBazar Logo" style="height:80px; width:auto;">
+      <img src="../logo.png" alt="TapaikoBazar Logo" style="height:90px; width:auto;">
       <p>Nepal's trusted multi-brand EV & vehicle marketplace. Transparent pricing, verified vehicles, expert guidance, and easy financing — all in one place in Kathmandu.</p>
       <div class="footer-socials">
-        <a href="#" class="soc-btn"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" class="soc-btn"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/officialtapaikobazar" class="soc-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/tapaikobazarofficial/" class="soc-btn"><i class="fab fa-instagram"></i></a>
         <a href="https://wa.me/9779820115040" class="soc-btn"><i class="fab fa-whatsapp"></i></a>
-        <a href="#" class="soc-btn"><i class="fab fa-youtube"></i></a>
+        <a href="https://www.youtube.com/@tapaikobazarofficial/videos" class="soc-btn"><i class="fab fa-youtube"></i></a>
       </div>
     </div>
     <div class="footer-col">
       <h4>Quick Links</h4>
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="electric-cars.html">Electric Cars</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="electric cars.html">Electric Cars</a></li>
+        <li><a href="../contact.html">Contact Us</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h4>Electric Cars</h4>
       <ul>
-        <li><a href="#">Xpeng G6</a></li>
+        <li><a href="#">Xpeng G6 – NPR 84.99L</a></li>
         <li><a href="#">GAC Aion V</a></li>
         <li><a href="#">GAC Aion Y</a></li>
         <li><a href="#">Ridaara 2WD / 4WD</a></li>
         <li><a href="#">Henry Volts H & C</a></li>
         <li><a href="#">Naami Box E3</a></li>
-        <li><a href="#">Deepal / Seres</a></li>
+        <li><a href="#">Deepal / Seres (Coming)</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -750,50 +800,62 @@
   </div>
 </footer>
 
-<div class="float-btns">
-  <a href="https://wa.me/9779820115040" class="float-btn float-wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-  <a href="tel:+977015917150" class="float-btn float-ph" title="Call"><i class="fas fa-phone"></i></a>
+<!-- FLOATING CTAs -->
+<div class="float-ctas">
+  <div class="float-btn-wrap">
+    <span class="float-label">Chat on WhatsApp</span>
+    <a href="https://wa.me/9779820115040" target="_blank" class="float-btn fb-wa"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <div class="float-btn-wrap">
+    <span class="float-label">Call Us Now</span>
+    <a href="tel:+977015917150" class="float-btn fb-call"><i class="fas fa-phone-alt"></i></a>
+  </div>
 </div>
 
 <script>
+// ===== MOBILE NAV =====
+function openMobNav() {
+  document.getElementById('mobNav').classList.add('open');
+  document.getElementById('mobNavOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobNav() {
+  document.getElementById('mobNav').classList.remove('open');
+  document.getElementById('mobNavOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobNav(); });
+
+// ===== FILTER =====
 function filterCars(cat, btn) {
-  // Update all filter buttons
-  document.querySelectorAll('.filter-btn, .hero-pill').forEach(b => b.classList.remove('active'));
-  // Active the clicked btn and matching counter part
-  if (btn) {
-    btn.classList.add('active');
-    const txt = btn.textContent.trim().toLowerCase();
-    document.querySelectorAll('.filter-btn, .hero-pill').forEach(b => {
-      if (b.textContent.trim().toLowerCase() === txt) b.classList.add('active');
-    });
-  }
+  // sync all buttons with same text
+  const txt = btn ? btn.textContent.trim().toLowerCase() : '';
+  document.querySelectorAll('.filter-btn, .hero-pill').forEach(b => {
+    b.classList.remove('active');
+    if (btn && b.textContent.trim().toLowerCase() === txt) b.classList.add('active');
+  });
   const cards = document.querySelectorAll('.car-card');
   let visible = 0;
   cards.forEach(card => {
     const cats = card.dataset.cat || '';
-    if (cat === 'all' || cats.includes(cat)) {
-      card.style.display = '';
-      visible++;
-    } else {
-      card.style.display = 'none';
-    }
+    const show = cat === 'all' || cats.includes(cat);
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
   });
   document.getElementById('carsCount').textContent = visible + ' model' + (visible !== 1 ? 's' : '') + ' available';
 }
 
-// Wishlist toggle
-document.querySelectorAll('.car-wishlist').forEach(btn => {
-  btn.addEventListener('click', function() {
-    const icon = this.querySelector('i');
-    if (icon.classList.contains('far')) {
-      icon.classList.replace('far', 'fas');
-      this.style.color = 'var(--red)';
-    } else {
-      icon.classList.replace('fas', 'far');
-      this.style.color = '';
-    }
-  });
-});
+// ===== WISHLIST =====
+function toggleWish(btn) {
+  const icon = btn.querySelector('i');
+  if (icon.classList.contains('far')) {
+    icon.classList.replace('far', 'fas');
+    btn.style.color = 'var(--red)';
+  } else {
+    icon.classList.replace('fas', 'far');
+    btn.style.color = '';
+  }
+}
 </script>
 </body>
 </html>
