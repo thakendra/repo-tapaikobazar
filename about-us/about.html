@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About TapaikoBazar – Nepal's #1 EV & Vehicle Marketplace. Learn about our story, mission, and team led by CEO Sushil Shangroula.">
+  <title>About Us – TapaikoBazar | Nepal's #1 EV & Vehicle Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --blue: #003865;
+      --red: #CE1126;
+      --blue-light: #0056a3;
+      --cream: #fafaf8;
+      --gray: #f0f2f5;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --white: #ffffff;
+      --gold: #f59e0b;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { max-width:100%; overflow-x:hidden; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--gray); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    /* ===== TOPBAR ===== */
+    .topbar { background: var(--blue); color: rgba(255,255,255,0.85); font-size: 13px; padding: 8px 5%; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .topbar a { color: var(--gold); text-decoration: none; }
+    .topbar-left { display: flex; gap: 20px; align-items: center; }
+    .topbar-left span { display: flex; align-items: center; gap: 6px; }
+
+    /* ===== EMI STRIP ===== */
+    .emi-strip { background: linear-gradient(90deg, var(--red), #ff4d63); color: white; text-align: center; padding: 10px 4%; font-size: 13px; font-weight: 600; letter-spacing: 0.3px; width: 100%; overflow: hidden; word-break: break-word; line-height: 1.4; }
+    .emi-strip span { opacity: 0.7; margin: 0 8px; }
+    @media (max-width: 600px) { .emi-strip { font-size: 12px; padding: 8px 4%; } .emi-strip .emi-hide { display: none; } }
+
+    /* ===== NAVBAR ===== */
+    nav { background: var(--white); box-shadow: 0 2px 20px rgba(0,56,101,0.1); position: sticky; top: 0; z-index: 999; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 5%; gap: 20px; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-links { display: flex; gap: 6px; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text); font-size: 14px; font-weight: 500; padding: 7px 14px; border-radius: 8px; transition: 0.2s; white-space: nowrap; }
+    .nav-links a:hover { background: var(--gray); color: var(--red); }
+    .nav-links a.active { color: var(--red); background: var(--gray); }
+    .nav-links .nav-cta { background: var(--red); color: white !important; border-radius: 50px; padding: 8px 18px; }
+    .nav-links .nav-cta:hover { background: #a80e1f !important; }
+
+    /* ===== HAMBURGER ===== */
+    .hamburger { display: none; background: none; border: none; font-size: 24px; color: var(--blue); cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: background 0.2s; flex-shrink: 0; }
+    .hamburger:hover { background: var(--gray); }
+
+    /* ===== MOBILE DRAWER ===== */
+    .mob-nav-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 1998; }
+    .mob-nav-overlay.open { display: block; }
+    .mob-nav { position: fixed; top: 0; right: -100%; width: 82%; max-width: 320px; height: 100%; background: white; z-index: 1999; display: flex; flex-direction: column; transition: right 0.35s cubic-bezier(0.4,0,0.2,1); box-shadow: -8px 0 40px rgba(0,0,0,0.18); overflow-y: auto; }
+    .mob-nav.open { right: 0; }
+    .mob-nav-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--gray); background: var(--blue); }
+    .mob-nav-head .mob-logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 900; color: white; }
+    .mob-nav-head .mob-logo span { color: var(--gold); }
+    .mob-nav-close { background: rgba(255,255,255,0.12); border: none; color: white; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .mob-nav-links { padding: 12px 0; flex: 1; }
+    .mob-nav-links a { display: flex; align-items: center; gap: 12px; padding: 13px 22px; font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(0,0,0,0.04); transition: background 0.15s, color 0.15s; }
+    .mob-nav-links a i { width: 20px; text-align: center; color: var(--red); font-size: 14px; }
+    .mob-nav-links a:hover { background: var(--gray); color: var(--red); }
+    .mob-nav-links a.active-mob { background: rgba(206,17,38,0.06); color: var(--red); }
+    .mob-nav-links a.mob-cta { margin: 14px 18px 0; background: var(--red); color: white; border-radius: 50px; justify-content: center; border-bottom: none; padding: 13px 22px; }
+    .mob-nav-links a.mob-cta i { color: white; }
+    .mob-nav-links a.mob-cta:hover { background: #a80e1f; }
+    .mob-nav-links a.mob-cta-2 { margin: 10px 18px 0; background: #25D366; color: white; border-radius: 50px; justify-content: center; border-bottom: none; padding: 13px 22px; }
+    .mob-nav-links a.mob-cta-2 i { color: white; }
+    .mob-nav-footer { padding: 16px 22px; border-top: 1px solid var(--gray); font-size: 12px; color: var(--muted); text-align: center; }
+    .mob-nav-footer strong { color: var(--blue); display: block; font-size: 13px; margin-bottom: 3px; }
+
+    /* ===== RESPONSIVE NAV ===== */
+    @media (max-width: 900px) { .topbar { display: none; } .nav-links { display: none; } .hamburger { display: flex; align-items: center; justify-content: center; } .footer-grid { grid-template-columns: 1fr 1fr !important; } }
+    @media (max-width: 600px) { .nav-inner { gap: 10px; padding: 8px 4%; flex-wrap: nowrap; } .logo img { height: 56px !important; } .footer-grid { grid-template-columns: 1fr !important; } section { padding: 52px 4%; } }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero { background: linear-gradient(135deg, var(--blue) 0%, #001e40 100%); padding: 80px 5% 90px; position: relative; overflow: hidden; }
+    .page-hero::before { content:''; position:absolute; top:-60px; right:-60px; width:350px; height:350px; background:rgba(206,17,38,0.12); border-radius:50%; }
+    .page-hero::after { content:''; position:absolute; bottom:-80px; left:10%; width:250px; height:250px; background:rgba(245,158,11,0.06); border-radius:50%; }
+    .page-hero-content { position: relative; z-index: 2; max-width: 700px; color: white; }
+    .page-hero-breadcrumb { font-size: 13px; opacity: 0.6; margin-bottom: 14px; letter-spacing: 1px; text-transform: uppercase; }
+    .page-hero-breadcrumb a { color: var(--gold); text-decoration: none; }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 60px); font-weight: 900; line-height: 1.1; margin-bottom: 18px; }
+    .page-hero h1 span { color: var(--gold); }
+    .page-hero p { font-size: 17px; opacity: 0.82; line-height: 1.7; max-width: 560px; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 72px 5%; }
+    .section-label { font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 42px); font-weight: 900; color: var(--blue); line-height: 1.2; margin-bottom: 18px; }
+    .section-title span { color: var(--red); }
+
+    /* ===== STORY ===== */
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .story-text p { font-size: 16px; line-height: 1.85; color: #374151; margin-bottom: 18px; }
+    .story-text strong { color: var(--blue); }
+    .story-image { position: relative; }
+    .story-image img { width: 100%; border-radius: 18px; object-fit: cover; object-position: top; box-shadow: 0 30px 80px rgba(0,56,101,0.18); max-height: 500px; }
+    .story-badge { position: absolute; bottom: -20px; left: -20px; background: var(--red); color: white; padding: 20px 26px; border-radius: 16px; box-shadow: 0 12px 40px rgba(206,17,38,0.35); }
+    .story-badge .num { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 900; line-height: 1; }
+    .story-badge .lbl { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+
+    /* ===== STATS ===== */
+    .stats-band { background: var(--blue); padding: 56px 5%; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 960px; margin: 0 auto; text-align: center; }
+    .stat-item .num { font-family: 'Playfair Display', serif; font-size: 46px; font-weight: 900; color: var(--gold); }
+    .stat-item .lbl { font-size: 14px; color: rgba(255,255,255,0.7); margin-top: 6px; letter-spacing: 0.5px; }
+
+    /* ===== VALUES ===== */
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+    .value-card { background: white; border-radius: 18px; padding: 36px 28px; box-shadow: 0 4px 24px rgba(0,56,101,0.07); border-bottom: 4px solid transparent; transition: all 0.3s ease; }
+    .value-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,56,101,0.14); border-bottom-color: var(--red); }
+    .value-icon { width: 54px; height: 54px; background: linear-gradient(135deg, var(--blue), var(--blue-light)); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: white; margin-bottom: 20px; }
+    .value-card h3 { font-size: 18px; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
+    .value-card p { font-size: 14.5px; color: var(--muted); line-height: 1.7; }
+
+    /* ===== QUOTE ===== */
+    .quote-band { background: linear-gradient(135deg, var(--red) 0%, #a80e1f 100%); padding: 72px 5%; text-align: center; position: relative; overflow: hidden; }
+    .quote-band::before { content: '"'; position: absolute; top: -20px; left: 5%; font-size: 280px; font-family: 'Playfair Display', serif; color: rgba(255,255,255,0.07); line-height: 1; }
+    .quote-band blockquote { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; font-family: 'Playfair Display', serif; font-size: clamp(20px, 2.8vw, 30px); color: white; font-style: italic; line-height: 1.5; margin-bottom: 24px; }
+    .quote-attribution { color: rgba(255,255,255,0.75); font-size: 15px; font-weight: 600; letter-spacing: 0.5px; }
+
+    /* ================================================
+       TEAM SECTION — REDESIGNED
+       ================================================ */
+    .team-section { background: var(--gray); }
+    .team-section-inner { max-width: 1100px; margin: 0 auto; }
+    .team-heading { text-align: center; margin-bottom: 56px; }
+
+    /* -- LEADERSHIP: CEO & Chairman full cards -- */
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 64px;
+    }
+    .leader-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,56,101,0.12);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .leader-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,56,101,0.2); }
+    .leader-photo-wrap {
+      position: relative;
+      height: 340px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #e8eef5, #d0dce9);
+    }
+    .leader-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .leader-card:hover .leader-photo-wrap img { transform: scale(1.04); }
+    .leader-ribbon {
+      position: absolute;
+      top: 18px;
+      left: 0;
+      background: var(--red);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px 6px 14px;
+      border-radius: 0 20px 20px 0;
+      box-shadow: 0 4px 14px rgba(206,17,38,0.35);
+    }
+    .leader-body {
+      padding: 28px 30px 30px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .leader-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .leader-role {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .leader-body p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.75;
+      flex: 1;
+    }
+    .leader-meta {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .leader-meta strong { color: var(--blue); }
+    .leader-social {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .leader-social a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--gray);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      text-decoration: none;
+      transition: 0.25s;
+      border: 2px solid transparent;
+    }
+    .leader-social a:hover { background: var(--blue); color: white; border-color: var(--blue); }
+    .leader-social a.wa:hover { background: #25D366; border-color: #25D366; }
+    .leader-social a.li:hover { background: #0A66C2; border-color: #0A66C2; }
+
+    /* -- DIVIDER -- */
+    .team-divider {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 44px;
+    }
+    .team-divider::before,
+    .team-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #d1d9e0;
+    }
+    .team-divider-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* -- STAFF: circular photo grid -- */
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 32px 20px;
+      justify-items: center;
+    }
+    .staff-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: default;
+    }
+    .staff-avatar-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .staff-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid white;
+      box-shadow: 0 6px 24px rgba(0,56,101,0.14);
+      background: linear-gradient(145deg, var(--blue), var(--blue-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .staff-card:hover .staff-circle {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px rgba(0,56,101,0.22);
+    }
+    .staff-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    .staff-circle-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: white;
+      background: linear-gradient(145deg, var(--blue), var(--blue-light));
+    }
+    .staff-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+    .staff-role {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    /* ===== MEDIA ===== */
+    .media-section { background: white; }
+    .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+    .media-card { border-radius: 18px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,56,101,0.1); transition: all 0.3s; }
+    .media-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,56,101,0.18); }
+    .media-card img { width: 100%; height: 340px; object-fit: cover; object-position: top; display: block; }
+    .media-card-info { padding: 22px; background: white; }
+    .media-card-info .tag { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+    .media-card-info h3 { font-size: 17px; font-weight: 700; color: var(--blue); line-height: 1.4; }
+    .media-card-info p { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+
+    /* ===== FOOTER ===== */
+    footer { background: #001025; color: rgba(255,255,255,0.75); padding: 60px 5% 30px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; margin-bottom: 50px; }
+    .footer-brand p { font-size: 13.5px; line-height: 1.8; opacity: 0.7; margin-bottom: 20px; margin-top: 14px; }
+    .footer-socials { display: flex; gap: 10px; }
+    .soc-btn { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: 0.3s; font-size: 15px; }
+    .soc-btn:hover { background: var(--red); }
+    .footer-col h4 { color: white; font-weight: 700; margin-bottom: 18px; font-size: 15px; letter-spacing: 0.5px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13.5px; transition: 0.2s; }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; margin-bottom: 12px; opacity: 0.75; }
+    .footer-contact-item i { color: var(--red); margin-top: 2px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; flex-wrap: wrap; gap: 10px; }
+
+    /* ===== FLOATING CTAs ===== */
+    .float-ctas { position: fixed; bottom: 28px; right: 24px; display: flex; flex-direction: column; gap: 12px; z-index: 998; }
+    .float-btn { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,0.25); transition: transform 0.3s, box-shadow 0.3s; }
+    .float-btn:hover { transform: scale(1.12); box-shadow: 0 10px 28px rgba(0,0,0,0.35); }
+    .fb-wa { background: #25D366; }
+    .fb-call { background: var(--blue); }
+    .float-btn-wrap { position: relative; display: flex; align-items: center; }
+    .float-label { position: absolute; right: 64px; background: var(--text); color: white; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; white-space: nowrap; opacity: 0; pointer-events: none; transition: 0.2s; }
+    .float-btn-wrap:hover .float-label { opacity: 1; }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:1024px) {
+      .staff-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media(max-width:900px) {
+      .story-grid { grid-template-columns: 1fr; gap: 40px; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .media-grid { grid-template-columns: 1fr; }
+      .leadership-grid { grid-template-columns: 1fr; }
+      .staff-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media(max-width:600px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .story-badge { bottom: -10px; left: -10px; padding: 14px 18px; }
+      .staff-grid { grid-template-columns: repeat(3, 1fr); gap: 24px 12px; }
+      .staff-circle { width: 90px; height: 90px; }
+      .staff-name { font-size: 12px; }
+      .staff-role { font-size: 11px; }
+      .leader-photo-wrap { height: 260px; }
+    }
+    @media(max-width:400px) {
+      .staff-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span><i class="fas fa-map-marker-alt"></i> Panipokhari, Kathmandu – Opp. NIMB Bank</span>
+    <span><i class="fas fa-clock"></i> Open: Sun–Fri 9AM – 7PM</span>
+  </div>
+  <div>
+    <a href="tel:+977015917150"><i class="fas fa-phone"></i> 01-5917150</a> &nbsp;|&nbsp;
+    <a href="https://wa.me/9779820115040"><i class="fab fa-whatsapp"></i> 9820115040</a>
+  </div>
+</div>
+
+<!-- EMI STRIP -->
+<div class="emi-strip">
+  🔥 <strong>EV Van from NPR 4.5L down</strong><span class="emi-hide"> — 5 Year EMI @ 5%–9% interest! | No Collateral Required!</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="../index.html" class="logo">
+      <img src="../logo.png" alt="Tapaiko Bazar Logo" style="height: 90px; width: auto;">
+    </a>
+    <div class="nav-links">
+      <a href="../index.html#ev-vans">EV Vans</a>
+      <a href="../index.html#ev-scooters">EV Scooters</a>
+      <a href="../index.html#bikes">ICE Bikes</a>
+      <a href="../index.html#exchange">Exchange</a>
+      <a href="../electric cars.html">Electric Cars</a>
+      <a href="../index.html#emi-policy">EMI Policy</a>
+      <a href="../about.html" class="active">About Us</a>
+      <a href="../contact.html" class="nav-cta"><i class="fas fa-phone-alt"></i> Contact Us</a>
+    </div>
+    <button class="hamburger" onclick="openMobNav()" aria-label="Open menu">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav-overlay" id="mobNavOverlay" onclick="closeMobNav()"></div>
+<div class="mob-nav" id="mobNav">
+  <div class="mob-nav-head">
+    <span class="mob-logo">Tapaiko<span>Bazar</span></span>
+    <button class="mob-nav-close" onclick="closeMobNav()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mob-nav-links">
+    <a href="../index.html#ev-vans"><i class="fas fa-bolt"></i> EV Vans</a>
+    <a href="../index.html#ev-scooters"><i class="fas fa-motorcycle"></i> EV Scooters</a>
+    <a href="../electric cars.html"><i class="fas fa-car"></i> Electric Cars</a>
+    <a href="../index.html#bikes"><i class="fas fa-motorcycle"></i> ICE Bikes</a>
+    <a href="../index.html#exchange"><i class="fas fa-exchange-alt"></i> Exchange</a>
+    <a href="../index.html#emi-policy"><i class="fas fa-percent"></i> EMI Policy</a>
+    <a href="../about.html" class="active-mob"><i class="fas fa-info-circle"></i> About Us</a>
+    <a href="../contact.html" class="mob-cta"><i class="fas fa-phone-alt"></i> Contact Us</a>
+    <a href="https://wa.me/9779820115040" class="mob-cta-2" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+  </div>
+  <div class="mob-nav-footer">
+    <strong>Panipokhari, Kathmandu</strong>
+    01-5917150 &nbsp;|&nbsp; 9820115040
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="page-hero-breadcrumb">
+      <a href="../index.html">Home</a> &nbsp;›&nbsp; About Us
+    </div>
+    <h1>Nepal's <span>Trusted</span> Vehicle Marketplace</h1>
+    <p>From a humble start to Nepal's fastest-growing multi-brand EV & vehicle platform — TapaikoBazar is redefining how Nepalis buy bikes, scooters, and electric vehicles.</p>
+  </div>
+</div>
+
+<!-- STORY -->
+<section>
+  <div class="story-grid">
+    <div class="story-text">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">From a Small Stall to <span>12,000 Sq.Ft</span> Empire</h2>
+      <p>TapaikoBazar began with a simple belief: buying a vehicle in Nepal shouldn't be complicated. For years, Nepalis outside Kathmandu faced enormous barriers — no guarantor, no local property, no chance of getting bike or scooter finance from city banks.</p>
+      <p>We changed that. Starting from an 81 sq.ft. stall, our founder <strong>Sushil Shangroula</strong> built a platform that brings easy EMI financing, transparent pricing, and access to <strong>60+ vehicle models</strong> under one roof — no collateral required.</p>
+      <p>Today, TapaikoBazar spans <strong>12,000 sq.ft.</strong> at Panipokhari, Kathmandu, serving hundreds of happy customers across Nepal with everything from ICE bikes to the latest electric vehicles and EV cars.</p>
+    </div>
+    <div class="story-image">
+      <img src="../pictures/Sushil Shangroula.jpg" onerror="this.src='../Sushil Shangroula-Founder and Ceo.jpeg'" alt="Sushil Shangroula – Founder & CEO, TapaikoBazar">
+      <div class="story-badge">
+        <div class="num">500+</div>
+        <div class="lbl">Happy Customers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stats-grid">
+    <div class="stat-item"><div class="num">60+</div><div class="lbl">Vehicle Models</div></div>
+    <div class="stat-item"><div class="num">500+</div><div class="lbl">Happy Customers</div></div>
+    <div class="stat-item"><div class="num">7+</div><div class="lbl">Brands Available</div></div>
+    <div class="stat-item"><div class="num">5%</div><div class="lbl">EMI Interest Rate</div></div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<section>
+  <div class="section-label">What We Stand For</div>
+  <h2 class="section-title">Our Mission & <span>Values</span></h2>
+  <div class="values-grid">
+    <div class="value-card"><div class="value-icon"><i class="fas fa-handshake"></i></div><h3>Transparent Pricing</h3><p>No hidden charges. What you see is what you pay. We display real prices and real EMI breakdowns for every vehicle on our platform.</p></div>
+    <div class="value-card"><div class="value-icon"><i class="fas fa-bolt"></i></div><h3>EV-First Nepal</h3><p>We believe Nepal's future is electric. We're committed to making EV adoption easy and affordable for every Nepali family through accessible financing.</p></div>
+    <div class="value-card"><div class="value-icon"><i class="fas fa-shield-alt"></i></div><h3>No Collateral Finance</h3><p>We broke the barrier. Anyone with a valid KYC can get vehicle finance — no guarantor, no property collateral, no complications.</p></div>
+    <div class="value-card"><div class="value-icon"><i class="fas fa-tags"></i></div><h3>Multi-Brand Choice</h3><p>Honda, Yamaha, Bajaj, TVS, KYC, Kinglong, Danfe, Xpeng, GAC Aion, and more — all in one place, all verified.</p></div>
+    <div class="value-card"><div class="value-icon"><i class="fas fa-recycle"></i></div><h3>Exchange Program</h3><p>Upgrade seamlessly. Bring your old bike or scooter and get the best trade-in value toward your next vehicle at TapaikoBazar.</p></div>
+    <div class="value-card"><div class="value-icon"><i class="fas fa-users"></i></div><h3>Community First</h3><p>We serve customers from across Nepal, including rural areas and small towns, ensuring everyone has access to quality vehicles and fair finance.</p></div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-band">
+  <blockquote>"We don't just sell vehicles, we simplify your decision."</blockquote>
+  <div class="quote-attribution">— Sushil Shangroula, Chairman, TapaikoBazar</div>
+</div>
+
+<!-- ================================================
+     TEAM SECTION — REDESIGNED
+     ================================================ -->
+<section class="team-section">
+  <div class="team-section-inner">
+
+    <div class="team-heading">
+      <div class="section-label" style="text-align:center">The People Behind TapaikoBazar</div>
+      <h2 class="section-title" style="text-align:center">Meet Our <span>Team</span></h2>
+    </div>
+
+    <!-- LEADERSHIP CARDS: Chairman + CEO -->
+    <div class="leadership-grid">
+
+      <!-- Sushil Shangroula – Chairman -->
+      <div class="leader-card">
+        <div class="leader-photo-wrap">
+          <img src="../pictures/Sushil Shangroula.jpg"
+               onerror="this.src='../Sushil Shangroula-Founder and Ceo.jpeg'"
+               alt="Sushil Shangroula – Chairman, TapaikoBazar">
+          <div class="leader-ribbon">Chairman & Founder</div>
+        </div>
+        <div class="leader-body">
+          <div class="leader-role">Chairman & Founder</div>
+          <h3>Sushil Shangroula</h3>
+          <p>Starting from an 81 sq.ft. stall, Sushil has built TapaikoBazar into Nepal's most trusted multi-brand vehicle marketplace. His vision — to make vehicle ownership accessible for every Nepali — has driven the company to serve 500+ happy customers and stock 60+ models across EV vans, scooters, electric cars, and ICE bikes.</p>
+          <p class="leader-meta" style="margin-top:12px">Featured in <strong>Auto Nepal Magazine</strong> &nbsp;|&nbsp; 4+ Years in the Auto Industry</p>
+          <div class="leader-social">
+            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://wa.me/9779820115040" target="_blank" class="wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://eautonepal.com/2026/02/08/panipokhari-honda-exchange-camp/" target="_blank" class="li" title="Feature Article"><i class="fas fa-newspaper"></i></a>
+            <a href="tel:+9779861608299" title="Call"><i class="fas fa-phone-alt"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maya Lama – CEO -->
+      <div class="leader-card">
+        <div class="leader-photo-wrap">
+          <img src="../pictures/Maya Lama.jpg"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               alt="Maya Lama – CEO, TapaikoBazar">
+          <div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--blue),var(--blue-light));font-family:'Playfair Display',serif;font-size:80px;font-weight:900;color:white;">ML</div>
+          <div class="leader-ribbon" style="background:var(--blue)">CEO</div>
+        </div>
+        <div class="leader-body">
+          <div class="leader-role">Chief Executive Officer</div>
+          <h3>Maya Lama</h3>
+          <p>Maya leads the overall operations of TapaikoBazar, driving strategy, customer experience, and business growth. Under her leadership, TapaikoBazar has expanded its offerings across EV vans, scooters, electric cars, and ICE bikes, serving customers across Nepal with easy EMI and transparent pricing.</p>
+          <div class="leader-social">
+            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://wa.me/9779820115040" target="_blank" class="wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="tel:+977015917150" title="Call"><i class="fas fa-phone-alt"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /leadership-grid -->
+
+    <!-- DIVIDER -->
+    <div class="team-divider">
+      <span class="team-divider-label">Our Team</span>
+    </div>
+
+    <!-- STAFF CIRCULAR GRID -->
+    <div class="staff-grid">
+
+      <!-- Amit Kayastha -->
+      <div class="staff-card">
+        <div class="staff-avatar-wrap">
+          <div class="staff-circle">
+            <img src="../pictures/Amit Kayastha.jpg"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.staff-circle-placeholder').style.display='flex';"
+                 alt="Amit Kayastha">
+            <div class="staff-circle-placeholder" style="display:none">AK</div>
+          </div>
+        </div>
+        <div class="staff-name">Amit Kayastha</div>
+        <div class="staff-role">Finance Officer</div>
+      </div>
+
+      <!-- Sagar Shrestha -->
+      <div class="staff-card">
+        <div class="staff-avatar-wrap">
+          <div class="staff-circle">
+            <img src="../pictures/Sagar Shrestha.jpg"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.staff-circle-placeholder').style.display='flex';"
+                 alt="Sagar Shrestha">
+            <div class="staff-circle-placeholder" style="display:none">SS</div>
+          </div>
+        </div>
+        <div class="staff-name">Sagar Shrestha</div>
+        <div class="staff-role">Accounts Officer</div>
+      </div>
+
+      <!-- Hemanta DC -->
+      <div class="staff-card">
+        <div class="staff-avatar-wrap">
+          <div class="staff-circle">
+            <img src="../pictures/Hemanta DC.jpg"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.staff-circle-placeholder').style.display='flex';"
+                 alt="Hemanta DC">
+            <div class="staff-circle-placeholder" style="display:none">HD</div>
+          </div>
+        </div>
+        <div class="staff-name">Hemanta DC</div>
+        <div class="staff-role">Sales Officer</div>
+      </div>
+
+      <!-- Sovit Sharma -->
+      <div class="staff-card">
+        <div class="staff-avatar-wrap">
+          <div class="staff-circle">
+            <img src="../pictures/Sovit Sharma.jpg"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.staff-circle-placeholder').style.display='flex';"
+                 alt="Sovit Sharma">
+            <div class="staff-circle-placeholder" style="display:none">SV</div>
+          </div>
+        </div>
+        <div class="staff-name">Sovit Sharma</div>
+        <div class="staff-role">Sales Officer</div>
+      </div>
+
+      <!-- Sashi Waiba -->
+      <div class="staff-card">
+        <div class="staff-avatar-wrap">
+          <div class="staff-circle">
+            <img src="../pictures/Sashi Waiba.jpg"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.staff-circle-placeholder').style.display='flex';"
+                 alt="Sashi Waiba">
+            <div class="staff-circle-placeholder" style="display:none">SW</div>
+          </div>
+        </div>
+        <div class="staff-name">Sashi Waiba</div>
+        <div class="staff-role">Sales Officer</div>
+      </div>
+
+      <!-- Sandhya KC -->
+      <div class="staff-card">
+        <div class="staff-avatar-wrap">
+          <div class="staff-circle">
+            <img src="../pictures/Sandhya KC.jpg"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.staff-circle-placeholder').style.display='flex';"
+                 alt="Sandhya KC">
+            <div class="staff-circle-placeholder" style="display:none">SK</div>
+          </div>
+        </div>
+        <div class="staff-name">Sandhya KC</div>
+        <div class="staff-role">Finance Manager</div>
+      </div>
+
+      <!-- Pramit Jha -->
+      <div class="staff-card">
+        <div class="staff-avatar-wrap">
+          <div class="staff-circle">
+            <img src="../pictures/Pramit Jha.jpg"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.staff-circle-placeholder').style.display='flex';"
+                 alt="Pramit Jha">
+            <div class="staff-circle-placeholder" style="display:none">PJ</div>
+          </div>
+        </div>
+        <div class="staff-name">Pramit Jha</div>
+        <div class="staff-role">Accounts Head</div>
+      </div>
+
+      <!-- Rohit Karna -->
+      <div class="staff-card">
+        <div class="staff-avatar-wrap">
+          <div class="staff-circle">
+            <img src="../pictures/Rohit Karna.jpg"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.staff-circle-placeholder').style.display='flex';"
+                 alt="Rohit Karna">
+            <div class="staff-circle-placeholder" style="display:none">RK</div>
+          </div>
+        </div>
+        <div class="staff-name">Rohit Karna</div>
+        <div class="staff-role">Jr. Sales Officer</div>
+      </div>
+
+      <!-- Bishal Sherpa -->
+      <div class="staff-card">
+        <div class="staff-avatar-wrap">
+          <div class="staff-circle">
+            <img src="../pictures/Bishal Sherpa.jpg"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.staff-circle-placeholder').style.display='flex';"
+                 alt="Bishal Sherpa">
+            <div class="staff-circle-placeholder" style="display:none">BS</div>
+          </div>
+        </div>
+        <div class="staff-name">Bishal Sherpa</div>
+        <div class="staff-role">Jr. Sales Officer</div>
+      </div>
+
+      <!-- Sabindra Thapa -->
+      <div class="staff-card">
+        <div class="staff-avatar-wrap">
+          <div class="staff-circle">
+            <img src="../pictures/Sabindra Thapa.jpg"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.staff-circle-placeholder').style.display='flex';"
+                 alt="Sabindra Thapa">
+            <div class="staff-circle-placeholder" style="display:none">ST</div>
+          </div>
+        </div>
+        <div class="staff-name">Sabindra Thapa</div>
+        <div class="staff-role">Business Dev. Manager</div>
+      </div>
+
+      <!-- Amrit Kumal -->
+      <div class="staff-card">
+        <div class="staff-avatar-wrap">
+          <div class="staff-circle">
+            <img src="../pictures/Amrit Kumal.jpg"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.staff-circle-placeholder').style.display='flex';"
+                 alt="Amrit Kumal">
+            <div class="staff-circle-placeholder" style="display:none">AK</div>
+          </div>
+        </div>
+        <div class="staff-name">Amrit Kumal</div>
+        <div class="staff-role">Operation Assistant</div>
+      </div>
+
+      <!-- Kalpana Regmi -->
+      <div class="staff-card">
+        <div class="staff-avatar-wrap">
+          <div class="staff-circle">
+            <img src="../pictures/Kalpana Regmi.jpg"
+                 onerror="this.style.display='none';this.parentElement.querySelector('.staff-circle-placeholder').style.display='flex';"
+                 alt="Kalpana Regmi">
+            <div class="staff-circle-placeholder" style="display:none">KR</div>
+          </div>
+        </div>
+        <div class="staff-name">Kalpana Regmi</div>
+        <div class="staff-role">Operation Assistant</div>
+      </div>
+
+    </div><!-- /staff-grid -->
+
+  </div>
+</section>
+
+<!-- MEDIA COVERAGE -->
+<section class="media-section">
+  <div class="section-label">Press & Media</div>
+  <h2 class="section-title">As Featured In <span>Auto Nepal</span></h2>
+  <div class="media-grid">
+    <div class="media-card">
+      <img src="../Sushil Sangroula - tapaiko bazar founder and ceo.jpg" alt="Auto Nepal Magazine Cover – Sushil Shangroula">
+      <div class="media-card-info">
+        <div class="tag">Magazine Cover Feature</div>
+        <h3>Sushil Shangroula on the Cover of Auto Nepal</h3>
+        <p>Auto Nepal magazine featured our Chairman on the cover — a story of resilience, from an 81 sq.ft. stall to a 12,000 sq.ft. automotive empire.</p>
+      </div>
+    </div>
+    <div class="media-card">
+      <img src="https://eautonepal.com/wp-content/uploads/2026/02/unnamed-1-scaled.jpg" alt="Auto Nepal Magazine Article – TapaikoBazar">
+      <div class="media-card-info">
+        <div class="tag">Full Feature Article</div>
+        <h3>TapaikoBazar – Revolutionizing Vehicle Finance in Nepal</h3>
+        <p>Auto Nepal covered TapaikoBazar's journey of making bike and scooter finance accessible across all of Nepal — without collateral, without complexity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="../logo.png" alt="Tapaiko Bazar Logo" style="height: 90px; width: auto;">
+      <p>Nepal's trusted multi-brand EV & vehicle marketplace. Transparent pricing, verified vehicles, expert guidance, and easy financing — all in one place in Kathmandu.</p>
+      <div class="footer-socials">
+        <a href="#" class="soc-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="soc-btn"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/9779820115040" class="soc-btn"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" class="soc-btn"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About Us</a></li>
+        <li><a href="../electric cars.html">Electric Cars</a></li>
+        <li><a href="../contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Electric Cars</h4>
+      <ul>
+        <li><a href="../electric cars.html">Xpeng G6</a></li>
+        <li><a href="../electric cars.html">GAC Aion V / Y</a></li>
+        <li><a href="../electric cars.html">Ridaara 2WD / 4WD</a></li>
+        <li><a href="../electric cars.html">Henry Volts H & C</a></li>
+        <li><a href="../electric cars.html">Naami Box E3</a></li>
+        <li><a href="../electric cars.html">Deepal / Seres</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Panipokhari, Kathmandu — Opp. NIMB Bank</span></div>
+      <div class="footer-contact-item"><i class="fas fa-phone"></i><span>01-5917150 / 01-4972150</span></div>
+      <div class="footer-contact-item"><i class="fas fa-mobile-alt"></i><span>9820115040 / 9820115050</span></div>
+      <div class="footer-contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/9779820115040" style="color:var(--gold)">WhatsApp Us</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TapaikoBazar. Nepal's Trusted EV Marketplace.</span>
+    <span style="color:rgba(255,255,255,0.4)">Prices subject to change. Contact us for latest offers.</span>
+  </div>
+</footer>
+
+<!-- FLOATING CTAs -->
+<div class="float-ctas">
+  <div class="float-btn-wrap">
+    <span class="float-label">Chat on WhatsApp</span>
+    <a href="https://wa.me/9779820115040" target="_blank" class="float-btn fb-wa"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <div class="float-btn-wrap">
+    <span class="float-label">Call Us Now</span>
+    <a href="tel:+977015917150" class="float-btn fb-call"><i class="fas fa-phone-alt"></i></a>
+  </div>
+</div>
+
+<script>
+function openMobNav() {
+  document.getElementById('mobNav').classList.add('open');
+  document.getElementById('mobNavOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobNav() {
+  document.getElementById('mobNav').classList.remove('open');
+  document.getElementById('mobNavOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeMobNav();
+});
+</script>
+</body>
+</html>
